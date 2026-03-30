@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Content Generator Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="title">AI Horror Content Generator Hub</h1>
+            <p class="subtitle">Your gateway to creative AI-powered content generation and best horror creators.</p>
+            <button class="donate-button" id="donateBtn">
+                <span class="donate-icon">💝</span>
+                If you enjoyed this content, please consider donating
+            </button>
+            <button class="bookmark-button" id="bookmarkBtn">
+                <span class="bookmark-icon">🔖</span>
+                Bookmark this site
+            </button>
+        </header>
+
+        <!-- Featured Project -->
+        <div class="featured-wrap">
+            <a class="featured-card" href="https://websim.com/@abandonedmuse/iceberg2/" target="_blank" rel="noopener">
+                <img src="iceberg.png" alt="Iceberg 2" class="featured-image">
+                <div class="featured-overlay">
+                    <h2 class="featured-title">Iceberg 2 — Deep Cuts</h2>
+                    <p class="featured-sub">Explore the expanded iceberg by abandonedmuse</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Card Grid -->
+        <div class="card-grid" aria-live="polite">
+            <!-- Cards will be populated here from app.js -->
+        </div>
+
+    </div>
+
+    <script>
+        // Static project data for GitHub Pages
+        const allProjects = [
+            // Horror projects
+            { title: 'Analog Horror Generator', url: 'https://websim.com/@geat/analog-horror-generator', thumbnail: 'analog_horror.png' },
+            { title: 'Backrooms Level Creator', url: 'https://websim.com/@ihavenoideafam/backrooms-level-creator', thumbnail: 'analog_horror.png' },
+            { title: 'AI Creepypasta Generator', url: 'https://websim.com/@Player11221mobile/ai-creepypasta-generator', thumbnail: 'creepypasta.png' },
+            { title: 'SCP Article Generator', url: 'https://websim.com/@geat/scp-article-generator', thumbnail: 'scp_article.png' },
+            { title: 'Anti-Piracy Screen Generator', url: 'https://websim.com/@Men/anti-piracy-screen-generator', thumbnail: 'antipiracy.png' },
+            // Theory projects
+            { title: 'Conspiracy Theory Generator', url: 'https://websim.com/@j17/conspiracy-theory-generator', thumbnail: 'conspiracy_theory.png' },
+            { title: 'MatPat Theory Generator', url: 'https://websim.com/@regular_guy/matpat-theory-generator', thumbnail: 'matpat_theory.png' },
+            { title: 'Iceberg Generator', url: 'https://websim.com/@abandonedmuse/iceberg', thumbnail: 'iceberg.png' },
+            { title: 'Iceberg 2', url: 'https://websim.com/@abandonedmuse/iceberg2/', thumbnail: 'iceberg.png' },
+            // Social projects
+            { title: 'Reddit Post AI Generator', url: 'https://websim.com/@onlylettersnumbers332/reddit-post-ai-generator', thumbnail: 'reddit_post.png' },
+            { title: '4Chan Thread Generator', url: 'https://websim.com/@3rdyboi19/4chan-thread-generator', thumbnail: '4chan_thread.png' },
+            { title: 'The Onion Style News', url: 'https://websim.com/@geat/ai-news-generator-the-onion-style', thumbnail: 'onion_news.png' },
+            // Creative projects
+            { title: 'AI Timeline Generator', url: 'https://websim.com/@Cylersites/ai-timeline-generator', thumbnail: 'timeline.png' },
+            { title: 'Lost Media Wiki Generator', url: 'https://websim.com/@ChileB0t/lost-media-wiki-generator', thumbnail: 'lost_media.png' },
+            { title: 'Alternate Universe Generator', url: 'https://websim.com/@QueenTiamatsWrath/alternate-universe-generator', thumbnail: 'alternate_universe.png' }
+        ];
+
+        function createCardElement(project) {
+            return `
+                <a href="${project.url}" target="_blank" rel="noopener" class="card">
+                    <img src="${project.thumbnail}" alt="${project.title}" class="card-thumbnail" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDMwMCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIxNTAiIGZpbGw9IiMyMjIiLz48dGV4dCB4PSIxNTAiIHk9Ijc1IiBmaWxsPSIjNjY2IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsIj5ObyBJbWFnZTwvdGV4dD48L3N2Zz4='" />
+                    <div class="card-content">
+                        <h3 class="card-title">${project.title}</h3>
+                    </div>
+                </a>
+            `;
+        }
+
+        function loadProjects() {
+            const container = document.querySelector('.card-grid');
+            const cards = allProjects.map(project => createCardElement(project));
+            container.innerHTML = cards.join('');
+        }
+
+        // Load projects when page loads
+        document.addEventListener('DOMContentLoaded', loadProjects);
+
+        // Donation button handler (Adapted for static site fallback)
+        document.getElementById('donateBtn').addEventListener('click', () => {
+            if (window.websim && window.websim.postComment) {
+                // Keep websim functionality if still hosted there
+                window.websim.postComment({
+                    content: "Thank you for this amazing collection!",
+                    credits: 100
+                }).catch(console.error);
+            } else {
+                // Fallback for GitHub Pages
+                alert("Thank you for your support! Since you're viewing the static version of this site, donations are currently handled via external links. Check out the GitHub repo for more ways to support!");
+            }
+        });
+
+        // Bookmark button handler
+        document.getElementById('bookmarkBtn').addEventListener('click', async () => {
+            // Check if Web Share API is available
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'AI Horror Content Generator Hub',
+                        text: 'Your gateway to creative AI-powered content generation',
+                        url: window.location.href
+                    });
+                } catch (error) {
+                    if (error.name !== 'AbortError') {
+                        console.error('Error sharing:', error);
+                        showBookmarkInstructions();
+                    }
+                }
+            } else {
+                showBookmarkInstructions();
+            }
+        });
+
+        function showBookmarkInstructions() {
+            const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+            const shortcut = isMac ? '⌘+D' : 'Ctrl+D';
+            const message = `Press ${shortcut} to bookmark this page!`;
+            
+            // Create temporary notification
+            const notification = document.createElement('div');
+            notification.className = 'bookmark-notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
